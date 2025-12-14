@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrowing Records - Library Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .action-group { display: inline-flex; gap: .375rem; align-items: center; }
+        /* keep tab styling in case other pages use it */
+        .tab-btn.active { background-color: #c9ada7; color: white; }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="dashboard-admin.html"><i class="fas fa-book-reader"></i> Library Hub</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="dashboard-admin.html"><i class="fas fa-house me-1"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog-management.html"><i class="fas fa-book me-1"></i> Catalog</a></li>
+                <li class="nav-item"><a class="nav-link active" href="borrowing-records.html"><i class="fas fa-book-open-reader me-1"></i> Borrowing</a></li>
+                <li class="nav-item"><a class="nav-link" href="fines-payments.html"><i class="fas fa-receipt me-1"></i> Fines</a></li>
+                <li class="nav-item"><a class="nav-link" href="reservations.html"><i class="fas fa-clock me-1"></i> Reservations</a></li>
+                <li class="nav-item"><a class="nav-link" href="reports.html"><i class="fas fa-file-lines me-1"></i> Reports</a></li>
+                <li class="nav-item"><a class="nav-link" href="user-management.html"><i class="fas fa-users-gear me-1"></i> Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="system-settings.html"><i class="fas fa-sliders-h me-1"></i> Settings</a></li>
+            </ul>
+
+            <!-- User Dropdown -->
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle fw-semibold" href="#" data-bs-toggle="dropdown">
+                    <i class="fa-solid fa-user-gear me-1"></i> Admin
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><span class="dropdown-item-text fw-bold">Account</span></li>
+                    <li><a class="dropdown-item" href="admin-profile.html">Profile</a></li>
+                    <li><hr></li>
+                    <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container my-5">
+
+    <h1 class="mb-4"><i class="fas fa-book-open-reader me-2"></i>Borrowing & Return Tracking</h1>
+
+    <!-- NOTE: Tabs removed. Both summary and records are visible on the same page. -->
+
+    <!-- SUMMARY SECTION -->
+    <div id="summarySection" class="mb-4">
+
+        <!-- SUMMARY CARDS -->
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-3">
+                <div class="card p-3 text-center hover-scale">
+                    <h6>Active Loans</h6>
+                    <p class="fs-3 fw-bold">120</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card p-3 text-center hover-scale">
+                    <h6>Due Today</h6>
+                    <p class="fs-3 fw-bold">18</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card p-3 text-center hover-scale">
+                    <h6>Overdue</h6>
+                    <p class="fs-3 fw-bold text-danger">42</p>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card p-3 text-center hover-scale">
+                    <h6>Pending Returns</h6>
+                    <p class="fs-3 fw-bold">9</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- FILTERS -->
+        <div class="card mb-4">
+            <div class="card-header">Filter Borrowing Records</div>
+            <div class="card-body">
+
+                <form class="row g-3">
+
+                    <div class="col-md-4">
+                        <label class="form-label">Borrower ID / Name</label>
+                        <input type="text" class="form-control" placeholder="2021-12345 / Jasler Aldridge">
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Status</label>
+                        <select class="form-select">
+                            <option>All</option>
+                            <option>On Loan</option>
+                            <option>Returned</option>
+                            <option>Overdue</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label class="form-label">Due Date</label>
+                        <input type="date" class="form-control">
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button class="btn btn-primary w-100" type="button" onclick="showToast('✅ Filter applied')">
+                            <i class="fas fa-filter me-1"></i> Filter
+                        </button>
+                    </div>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RECORDS SECTION -->
+    <div id="recordsSection">
+
+        <div class="card">
+            <div class="card-header">Borrowing Records</div>
+            <div class="card-body table-responsive">
+
+                <table class="table align-middle">
+                    <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>Borrower</th>
+                            <th>Book Title</th>
+                            <th>Copy ID</th>
+                            <th>Loan Date</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Fine</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>L-0001</td>
+                            <td>2021-00123 • Ana Santos</td>
+                            <td>Database Systems Concepts</td>
+                            <td>COPY-102</td>
+                            <td>2025-12-01</td>
+                            <td>2025-12-10</td>
+                            <td><span class="badge bg-warning">Overdue</span></td>
+                            <td>₱ 40.00</td>
+                            <td>
+                                <div class="action-group">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#viewDetailsModal" onclick="fillViewModal('L-0001','Ana Santos','Database Systems Concepts','2025-12-01','2025-12-10','Overdue','₱ 40.00')">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+
+                                    <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#markReturnedModal" onclick="prepareReturn('L-0001')">
+                                        <i class="fas fa-check"></i> Return
+                                    </button>
+
+                                    <button class="btn btn-sm btn-warning text-white" onclick="showToast('Notice sent to borrower')">
+                                        <i class="fas fa-bell"></i> Notice
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>L-0002</td>
+                            <td>2022-00456 • Mark Cruz</td>
+                            <td>Introduction to IS</td>
+                            <td>COPY-238</td>
+                            <td>2025-12-08</td>
+                            <td>2025-12-15</td>
+                            <td><span class="badge bg-success">On Loan</span></td>
+                            <td>₱ 0.00</td>
+                            <td>
+                                <div class="action-group">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#viewDetailsModal" onclick="fillViewModal('L-0002','Mark Cruz','Introduction to IS','2025-12-08','2025-12-15','On Loan','₱ 0.00')">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="showToast('Reminder sent')">
+                                        <i class="fas fa-envelope"></i> Remind
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>L-0003</td>
+                            <td>2022-00456 • Samantha Faye</td>
+                            <td>Information Management 2</td>
+                            <td>COPY-267</td>
+                            <td>2025-12-09</td>
+                            <td>2025-12-25</td>
+                            <td><span class="badge bg-success">On Loan</span></td>
+                            <td>₱ 0.00</td>
+                            <td>
+                                <div class="action-group">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#viewDetailsModal" onclick="fillViewModal('L-0003','Samantha Faye','Information Management 2','2025-12-09','2025-12-25','On Loan','₱ 0.00')">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>L-0004</td>
+                            <td>2022-00456 • Jerald Kim</td>
+                            <td>Computer Programming</td>
+                            <td>COPY-256</td>
+                            <td>2025-12-09</td>
+                            <td>2025-12-19</td>
+                            <td><span class="badge bg-success">On Loan</span></td>
+                            <td>₱ 0.00</td>
+                            <td>
+                                <div class="action-group">
+                                    <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#viewDetailsModal" onclick="fillViewModal('L-0004','Jerald Kim','Computer Programming','2025-12-09','2025-12-19','On Loan','₱ 0.00')">
+                                        <i class="fas fa-eye"></i> View
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- MARK RETURNED MODAL -->
+<div class="modal fade" id="markReturnedModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="fas fa-check-circle text-success me-2"></i>Mark Returned</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p id="returnModalText">Confirm that this book has been returned.</p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button id="confirmReturnBtn" class="btn btn-primary" onclick="confirmReturn()" data-bs-dismiss="modal">Confirm</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- VIEW DETAILS MODAL -->
+<div class="modal fade" id="viewDetailsModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="fas fa-eye me-2"></i>Borrowing Details</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <p><strong>Loan ID:</strong> <span id="vdLoanId"></span></p>
+        <p><strong>Borrower:</strong> <span id="vdBorrower"></span></p>
+        <p><strong>Book:</strong> <span id="vdBook"></span></p>
+        <p><strong>Loan Date:</strong> <span id="vdLoanDate"></span></p>
+        <p><strong>Due Date:</strong> <span id="vdDueDate"></span></p>
+        <p><strong>Status:</strong> <span id="vdStatus"></span></p>
+        <p><strong>Fine:</strong> <span id="vdFine"></span></p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+  <div id="mainToast" class="toast align-items-center border-0"
+       role="alert" aria-live="polite" aria-atomic="true"
+       style="background-color: #a3b18a; color: white;">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold">Action completed</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function showToast(message) {
+    const toastEl = document.getElementById('mainToast');
+    toastEl.querySelector('.toast-body').textContent = message;
+    const toast = new bootstrap.Toast(toastEl);
+    toast.show();
+}
+
+/* Removed tab switching — both summary and records are always visible */
+
+/* Fill View Borrowing modal with values */
+function fillViewModal(loanId, borrower, book, loanDate, dueDate, status, fine) {
+    document.getElementById('vdLoanId').textContent = loanId;
+    document.getElementById('vdBorrower').textContent = borrower;
+    document.getElementById('vdBook').textContent = book;
+    document.getElementById('vdLoanDate').textContent = loanDate;
+    document.getElementById('vdDueDate').textContent = dueDate;
+    document.getElementById('vdStatus').textContent = status;
+    document.getElementById('vdFine').textContent = fine;
+}
+
+/* Prepare mark returned modal text */
+let _pendingReturnLoan = null;
+function prepareReturn(loanId) {
+    _pendingReturnLoan = loanId;
+    document.getElementById('returnModalText').textContent = `Confirm that loan ${loanId} has been returned.`;
+}
+function confirmReturn() {
+    if (_pendingReturnLoan) {
+        showToast(`Loan ${_pendingReturnLoan} marked as returned`);
+        _pendingReturnLoan = null;
+    } else {
+        showToast('No loan selected');
+    }
+}
+</script>
+
+</body>
+</html>

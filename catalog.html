@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Catalog - Library Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard-user.html"><i class="fas fa-book-reader"></i> Library Hub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="dashboard-user.html"><i class="fas fa-house me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="catalog.html"><i class="fas fa-search me-1"></i> Catalog</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="borrowing-dashboard.html"><i class="fas fa-book-open-reader me-1"></i> Borrowing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="fines-dashboard.html"><i class="fas fa-receipt me-1"></i> Fines</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="reservation.html"><i class="fas fa-clock me-1"></i> Reservations</a>
+                    </li>
+                </ul>
+                <!-- User Dropdown -->
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle fw-semibold" href="#" data-bs-toggle="dropdown">
+                        <i class="fa-solid fa-user-gear me-1"></i> User
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><span class="dropdown-item-text fw-bold">Account</span></li>
+                        <li><a class="dropdown-item" href="user-profile.html">Profile</a></li>
+                        <li><hr></li>
+                        <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="mb-4">Book Catalog & Search 📖</h1>
+
+        <div class="row mb-4">
+            <div class="col-lg-8 mb-3">
+                <div class="input-group input-group-lg">
+                    <input type="text" id="searchInput" class="form-control" placeholder="Search by title, author, or ISBN...">
+                    <button class="btn btn-primary" type="button" id="searchBtn"><i class="fas fa-magnifying-glass me-2"></i> Search</button>
+                </div>
+            </div>
+            <div class="col-lg-4 mb-3">
+                <select class="form-select form-select-lg">
+                    <option selected>Filter by Genre</option>
+                    <option value="1">Enterprise Architecture</option>
+                    <option value="2">Business Application and Development</option>
+                    <option value="3">Information Management</option>
+                    <option value="4">Methods of Research in Computing</option>
+                    <option value="5">Information System Project Management</option>
+                    <option value="6">Quantitative Methods</option>
+                    <option value="">Human Computer and Interaction</option>
+                    <option value="3">System Analysis and Design</option>
+                </select>
+            </div>
+        </div>
+
+        <h2 class="sub-header mb-3">Featured & New Arrivals</h2>
+        <div class="row mb-5">
+            <div class="col-lg-3 col-4 book-card mb-3">
+                <a href="book-details-the-last-pixel.html" class="card text-decoration-none h-100">
+                    <img src="images/pixel.jpg" class="card-img-top" style="height:200px;object-fit:cover;">
+                    <div class="card-body">
+                        <h5 class="card-title text-accent-1">The Last Pixel</h5>
+                        <p class="card-text text-muted mb-1">Author: J. M. Rivers</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-4 book-card mb-3">
+                <a href="book-details-management-information-systems.html" class="card text-decoration-none h-100">
+                    <img src="images/management.jpg" class="card-img-top" style="height:200px;object-fit:cover;">
+                    <div class="card-body">
+                        <h5 class="card-title text-accent-1">Management Information Systems: Managing the Digital Firm</h5>
+                        <p class="card-text text-muted mb-1">Author: Kenneth C. Laudon & Jane P. Laudon</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-4 book-card mb-3">
+                <a href="book-details-html-javascript-basics.html" class="card text-decoration-none h-100">
+                    <img src="images/js.png" class="card-img-top" style="height:200px;object-fit:cover;">
+                    <div class="card-body">
+                        <h5 class="card-title text-accent-1">HTML and Javascript Basics</h5>
+                        <p class="card-text text-muted mb-1">Author: Karl Barksdale, E. Shane Turner</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-4 book-card mb-3">
+                <a href="book-details-fundamental-database-systems.html" class="card text-decoration-none h-100">
+                    <img src="images/fundamental.jpg" class="card-img-top" style="height:200px;object-fit:cover;">
+                    <div class="card-body">
+                        <h5 class="card-title text-accent-1">Fundamentals of Database Systems</h5>
+                        <p class="card-text text-muted mb-1">Author: Ramez Elmasri, Shamkant Navathe</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+
+    
+        <h2 class="sub-header mb-3">Popular Books</h2>
+        <div class="row">
+            <div class="col-lg-3 col-4 book-card mb-3">
+                <a class="card text-decoration-none h-100">
+                    <img src="images/ea.png" class="card-img-top" style="height:200px;object-fit:cover;" alt="Enterprise Architecture">
+                    <div class="card-body">
+                        <h5 class="card-title text-accent-1">Enterprise Architecture: Strategy and Implementation</h5>
+                        <p class="card-text text-muted mb-1">Author: Scott A. Bernard</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-4 book-card mb-3">
+                <a class="card text-decoration-none h-100">
+                    <img src="images/sad.png" class="card-img-top" style="height:200px;object-fit:cover;" alt="Systems Analysis and Design">
+                    <div class="card-body">
+                        <h5 class="card-title text-accent-1">Systems Analysis and Design</h5>
+                        <p class="card-text text-muted mb-1">Author: Alan Dennis, Barbara Haley Wixom, Roberta M. Roth</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-4 book-card mb-3">
+                <a class="card text-decoration-none h-100">
+                    <img src="images/introo.jpg" class="card-img-top" style="height:200px;object-fit:cover;" alt="Information Retrieval">
+                    <div class="card-body">
+                        <h5 class="card-title text-accent-1">Introduction to Information Retrieval</h5>
+                        <p class="card-text text-muted mb-1">Author: Christopher D. Manning, Prabhakar Raghavan, Hinrich Schütze</p>
+                    </div>
+                </a>
+            </div>
+
+            <div class="col-lg-3 col-4 book-card mb-3">
+                <a class="card text-decoration-none h-100">
+                    <img src="images/pm.png" class="card-img-top" style="height:200px;object-fit:cover;" alt="Project Management for IS">
+                    <div class="card-body">
+                        <h5 class="card-title text-accent-1">Project Management for Information Systems</h5>
+                        <p class="card-text text-muted mb-1">Author: James Cadle, Deborah Yeates</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const searchBtn = document.getElementById("searchBtn");
+        const books = document.querySelectorAll(".book-card");
+
+        searchBtn.addEventListener("click", () => {
+            const keyword = searchInput.value.toLowerCase();
+
+            books.forEach(book => {
+                const title = book.querySelector("h5").textContent.toLowerCase();
+                const author = book.querySelector("p").textContent.toLowerCase();
+
+                if (title.includes(keyword) || author.includes(keyword) || keyword === "") {
+                    book.style.display = "block";
+                } else {
+                    book.style.display = "none";
+                }
+            });
+        });
+
+        searchInput.addEventListener("keydown", (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                searchBtn.click();
+            }
+        });
+    </script>
+
+</body>
+</html>

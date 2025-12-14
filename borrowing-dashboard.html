@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Borrowing Dashboard - Library Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="dashboard-user.html"><i class="fas fa-book-reader"></i> Library Hub</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item"><a class="nav-link" href="dashboard-user.html"><i class="fas fa-house me-1"></i> Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="catalog.html"><i class="fas fa-search me-1"></i> Catalog</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="borrowing-dashboard.html"><i class="fas fa-book-open-reader me-1"></i> Borrowing</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fines-dashboard.html"><i class="fas fa-receipt me-1"></i> Fines</a></li>
+                    <li class="nav-item"><a class="nav-link" href="reservation.html"><i class="fas fa-clock me-1"></i> Reservations</a></li>
+                </ul>
+
+                <!-- USER DROPDOWN -->
+                <div class="dropdown">
+                    <a class="nav-link dropdown-toggle fw-semibold" href="#" data-bs-toggle="dropdown">
+                        <i class="fa-solid fa-user-gear me-1"></i> User
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><span class="dropdown-item-text fw-bold">Account</span></li>
+                        <li><a class="dropdown-item" href="user-profile.html">Profile</a></li>
+                        <li><hr></li>
+                        <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container my-5">
+        <h1 class="mb-4">Borrowing & Loans Dashboard ⏳</h1>
+
+        <div class="card mb-5">
+            <div class="card-header">
+                <i class="fas fa-hourglass-half me-2"></i> Your Active Loans (2 items)
+            </div>
+
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle" id="borrowTable">
+                        <thead>
+                            <tr>
+                                <th>Book Title</th>
+                                <th>Loan Date</th>
+                                <th>Due Date</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr id="loanRow1">
+                                <td><a href="book-details-the-last-pixel.html" class="text-decoration-none text-primary fw-bold">The Last Pixel</a></td>
+                                <td>Dec 15, 2025</td>
+                                <td>Jan 14, 2026</td>
+                                <td><span class="badge bg-success">On loan</span></td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#returnModal"
+                                            onclick="setReturnType('normal', 'loanRow1')">
+                                        Return Book
+                                    </button>
+                                </td>
+                            </tr>
+
+                            <!--OVERDUE BOOK -->
+                            <tr id="loanRow2">
+                                <td><a href="book-details-html-javascript-basics.html" class="text-decoration-none text-primary fw-bold">HTML and JavaScript Basics</a></td>
+                                <td>Dec 10, 2025</td>
+                                <td><span class="text-danger fw-bold">Jan 15, 2026</span></td>
+                                <td><span class="badge bg-danger">Overdue</span></td>
+                                <td>
+                                    <button class="btn btn-primary btn-sm"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#returnModal"
+                                            onclick="setReturnType('overdue', 'loanRow2')">
+                                        Return Book
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="catalog.html" class="btn btn-lg btn-secondary">
+                <i class="fas fa-magnifying-glass me-2"></i> Browse Other Books
+            </a>
+        </div>
+    </div>
+
+    <!--RETURN CONFIRMATION MODAL -->
+    <div class="modal fade" id="returnModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-3">
+
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold">Return Book</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">
+                    <p>Are you sure you want to return this book?</p>
+                    <p class="text-muted small">This action cannot be undone.</p>
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-secondary btn-uniform" data-bs-dismiss="modal">No, Keep It</button>
+                    <button class="btn btn-primary btn-uniform" onclick="returnBook()" data-bs-dismiss="modal">Yes, Return</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ RETURN SUCCESS TOAST -->
+    <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+        <div id="returnToast" 
+             class="toast align-items-center border-0"
+             role="alert" aria-live="polite" aria-atomic="true"
+             style="background-color: var(--color-success); color: white;">
+             
+            <div class="d-flex">
+                <div class="toast-body fw-semibold">
+                    ✅ Book Returned Successfully
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                        data-bs-dismiss="toast"></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ✅ OVERDUE RETURN MODAL -->
+    <div class="modal fade" id="overdueReturnModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content p-4">
+
+                <div class="modal-header border-0">
+                    <h1 class="display-6 text-warning fw-bold m-0">
+                        <i class="fas fa-exclamation-triangle me-2"></i> Return Overdue!
+                    </h1>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body text-center">
+                    <p class="lead">
+                        You have returned the book late. Please note that a fine may apply.<br>
+                        Your borrowing dashboard has been updated.
+                    </p>
+                </div>
+
+                <div class="modal-footer justify-content-center border-0">
+                    <a href="borrowing-dashboard.html" class="btn btn-primary btn-lg">
+                        <i class="fas fa-arrow-left me-2"></i> Close
+                    </a>
+
+                    <a href="fines-dashboard.html" class="btn btn-warning btn-lg text-dark">
+                        <i class="fas fa-money-bill-wave me-2"></i> Pay Fine
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- SCRIPT -->
+    <script>
+        let returnType = "normal";
+        let rowToRemove = null;
+
+        function setReturnType(type, rowId) {
+            returnType = type;
+            rowToRemove = document.getElementById(rowId);
+        }
+
+        function returnBook() {
+            if (!rowToRemove) return;
+
+            rowToRemove.style.transition = "0.3s";
+            rowToRemove.style.opacity = "0";
+
+            setTimeout(() => {
+                rowToRemove.remove();
+
+                if (returnType === "normal") {
+                    const toastElement = document.getElementById('returnToast');
+                    const toast = new bootstrap.Toast(toastElement);
+                    toast.show();
+                } else {
+                    const modal = new bootstrap.Modal(document.getElementById('overdueReturnModal'));
+                    modal.show();
+                }
+
+            }, 300);
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

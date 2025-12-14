@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports & Analytics - Library Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css"> 
+
+    <style>
+        .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
+            color: #fff;
+            background-color: #c9ada7;
+        }
+
+        .nav-pills .nav-link {
+            border-radius: .25rem;
+            margin-right: 5px;
+        }
+
+        /* Make analytics summary cards white (like other pages) and keep icon color */
+        .analytics-summary .card {
+            background: white;
+            color: #212529;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+        .analytics-summary .card .card-title i {
+            font-size: 1.25rem;
+            vertical-align: middle;
+            margin-right: .5rem;
+        }
+
+        .analytics-summary .small-muted {
+            color: #6c757d;
+        }
+
+        /* Chart container styling */
+        #trendCard .card-body { padding: 0; }
+        #trendChart { width: 100%; height: 420px; }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="dashboard-admin.html"><i class="fas fa-book-reader"></i> Library Hub</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="dashboard-admin.html"><i class="fas fa-house me-1"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog-management.html"><i class="fas fa-book me-1"></i> Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="borrowing-records.html"><i class="fas fa-book-open-reader me-1"></i> Borrowing</a></li>
+                <li class="nav-item"><a class="nav-link" href="fines-payments.html"><i class="fas fa-receipt me-1"></i> Fines</a></li>
+                <li class="nav-item"><a class="nav-link" href="reservations.html"><i class="fas fa-clock me-1"></i> Reservations</a></li>
+                <li class="nav-item"><a class="nav-link active" href="reports.html"><i class="fas fa-file-lines me-1"></i> Reports</a></li>
+                <li class="nav-item"><a class="nav-link" href="user-management.html"><i class="fas fa-users-gear me-1"></i> Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="system-settings.html"><i class="fas fa-sliders-h me-1"></i> Settings</a></li>
+            </ul>
+
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle fw-semibold" href="#" data-bs-toggle="dropdown">
+                    <i class="fa-solid fa-user-gear me-1"></i> Admin
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><span class="dropdown-item-text fw-bold">Account</span></li>
+                    <li><a class="dropdown-item" href="admin-profile.html">Profile</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<div class="container my-5">
+
+    <h1 class="mb-4"><i class="fas fa-file-lines me-2"></i>Reports & Analytics</h1>
+    
+    <ul class="nav nav-pills mb-4" id="reportTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="dashboard-tab" data-bs-toggle="tab" data-bs-target="#analytics-dashboard" type="button" role="tab" aria-controls="analytics-dashboard" aria-selected="true">
+                <i class="fas fa-chart-line me-1"></i> Analytics Dashboard
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="generation-tab" data-bs-toggle="tab" data-bs-target="#report-generation" type="button" role="tab" aria-controls="report-generation" aria-selected="false">
+                <i class="fas fa-file-export me-1"></i> Generate Reports
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="reportTabsContent">
+
+        <div class="tab-pane fade show active" id="analytics-dashboard" role="tabpanel" aria-labelledby="dashboard-tab">
+            
+            <div class="row analytics-summary">
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title"><i class="fas fa-book-open-reader text-primary"></i>Loans Today</h5>
+                            <p class="card-text fs-2 fw-bold">120</p>
+                            <small class="small-muted">vs Last Week: +15%</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title"><i class="fas fa-exclamation-triangle text-danger"></i>Overdue Items</h5>
+                            <p class="card-text fs-2 fw-bold">45</p>
+                            <small class="small-muted">Requires immediate action</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title"><i class="fas fa-user-plus text-success"></i>New Users (Mo)</h5>
+                            <p class="card-text fs-2 fw-bold">88</p>
+                            <small class="small-muted">Total Active Users: 1,500</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body text-center">
+                            <h5 class="card-title"><i class="fas fa-receipt text-warning"></i>Fines Collected (YTD)</h5>
+                            <p class="card-text fs-2 fw-bold">₱ 95,500</p>
+                            <small class="small-muted">Total Outstanding: ₱ 12,000</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="trendCard" class="card mb-4">
+                <div class="card-header"><i class="fas fa-chart-area me-1"></i>Weekly Borrowing, Returning, and Reservation Trend</div>
+                <div class="card-body">
+                    <div id="trendChart"></div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="fas fa-star me-1"></i>Top 5 Borrowed Books (Last 30 Days)</div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item d-flex justify-content-between align-items-center">Statistical Mechanics <span class="badge bg-secondary">85 borrows</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">The Great Gatsby <span class="badge bg-secondary">72 borrows</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">Introduction to Python Programming <span class="badge bg-secondary">68 borrows</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">Filipino History <span class="badge bg-secondary">55 borrows</span></li>
+                            <li class="list-group-item d-flex justify-content-between align-items-center">The Little Prince <span class="badge bg-secondary">49 borrows</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card mb-4">
+                        <div class="card-header"><i class="fas fa-bell me-1"></i>Currently Overdue Records</div>
+                        <ul class="list-group list-group-flush">
+                            <li class="list-group-item text-danger">#BRW00124 - Juan Dela Cruz (Due: Dec 5)</li>
+                            <li class="list-group-item text-danger">#BRW00128 - Maria Santos (Due: Dec 8)</li>
+                            <li class="list-group-item">#BRW00135 - Pedro Reyes (Due: Dec 10)</li>
+                            <li class="list-group-item">#BRW00139 - Lita Gomez (Due: Dec 11)</li>
+                            <li class="list-group-item">#BRW00142 - David Chua (Due: Dec 12)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-pane fade" id="report-generation" role="tabpanel" aria-labelledby="generation-tab">
+            <div class="card mb-4">
+                <div class="card-header">Generate Custom Report</div>
+                <div class="card-body">
+                    <form class="row g-3">
+        
+                        <div class="col-md-4">
+                            <label class="form-label fw-bold">Report Type</label>
+                            <select class="form-select">
+                                <option>Daily Activity Summary</option>
+                                <option>Borrowing Trends (Per College/Dept)</option>
+                                <option>Catalog Inventory Status</option>
+                                <option>Top Borrowed Books</option>
+                                <option>Overdue & Fines Summary</option>
+                                <option>Accreditation Compliance Report (Collection Size)</option>
+                            </select>
+                        </div>
+        
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">From Date</label>
+                            <input type="date" class="form-control" value="2025-11-01">
+                        </div>
+        
+                        <div class="col-md-3">
+                            <label class="form-label fw-bold">To Date</label>
+                            <input type="date" class="form-control" value="2025-12-14">
+                        </div>
+        
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100"><i class="fas fa-file-export me-1"></i> Generate</button>
+                        </div>
+        
+                    </form>
+                </div>
+            </div>
+        
+            <div class="card">
+                <div class="card-header"><i class="fas fa-history me-1"></i> Recent Generated Reports</div>
+                <div class="card-body">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Type</th>
+                                <th>Date Range</th>
+                                <th>Generated By</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>RPT0012</td>
+                                <td>Borrowing Trends</td>
+                                <td>Nov 1 - Nov 30, 2025</td>
+                                <td>Admin</td>
+                                <td><button class="btn btn-success btn-sm"><i class="fas fa-download"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>RPT0011</td>
+                                <td>Accreditation Compliance</td>
+                                <td>Jan 1 - Dec 14, 2025</td>
+                                <td>Admin</td>
+                                <td><button class="btn btn-success btn-sm"><i class="fas fa-download"></i></button></td>
+                            </tr>
+                            <tr>
+                                <td>RPT0010</td>
+                                <td>Overdue & Fines Summary</td>
+                                <td>Dec 1 - Dec 10, 2025</td>
+                                <td>Admin</td>
+                                <td><button class="btn btn-success btn-sm"><i class="fas fa-download"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- VEGA / VEGA-LITE / VEGA-EMBED -->
+<script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+
+<script>
+
+const spec = {
+  "$schema":"https://vega.github.io/schema/vega-lite/v4.17.0.json",
+  "title":"Weekly Borrowing, Returning, and Reservation Trend",
+  "width":"container",
+  "height":"container",
+  "padding":16,
+  "data": {
+    "values": [
+      {"Week":1,"Metric":"Borrowed","Count":350},{"Week":2,"Metric":"Borrowed","Count":420},
+      {"Week":3,"Metric":"Borrowed","Count":480},{"Week":4,"Metric":"Borrowed","Count":450},
+      {"Week":5,"Metric":"Borrowed","Count":380},{"Week":6,"Metric":"Borrowed","Count":320},
+      {"Week":7,"Metric":"Borrowed","Count":360},
+      {"Week":1,"Metric":"Returned","Count":280},{"Week":2,"Metric":"Returned","Count":310},
+      {"Week":3,"Metric":"Returned","Count":360},{"Week":4,"Metric":"Returned","Count":410},
+      {"Week":5,"Metric":"Returned","Count":490},{"Week":6,"Metric":"Returned","Count":450},
+      {"Week":7,"Metric":"Returned","Count":390},
+      {"Week":1,"Metric":"Reserved","Count":110},{"Week":2,"Metric":"Reserved","Count":145},
+      {"Week":3,"Metric":"Reserved","Count":180},{"Week":4,"Metric":"Reserved","Count":150},
+      {"Week":5,"Metric":"Reserved","Count":120},{"Week":6,"Metric":"Reserved","Count":100},
+      {"Week":7,"Metric":"Reserved","Count":115}
+    ]
+  },
+  "mark":{"type":"line","point":true},
+  "encoding":{
+    "x":{"field":"Week","title":"Week of Data Collection","type":"ordinal"},
+    "y":{"field":"Count","title":"Count (Number of Items)","type":"quantitative"},
+    "color":{"field":"Metric","title":"Transaction Type","type":"nominal"},
+    "tooltip":[
+      {"field":"Week","type":"quantitative"},
+      {"field":"Metric","type":"nominal"},
+      {"field":"Count","type":"quantitative"}
+    ]
+  },
+  "selection":{"selector001":{"type":"interval","bind":"scales","encodings":["x","y"]}}
+};
+
+/* Embed chart into #trendChart */
+vegaEmbed('#trendChart', spec, {actions: false, renderer: "canvas"})
+  .then(result => {
+
+  })
+  .catch(console.error);
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

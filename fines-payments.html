@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Fines & Payments - Library Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .action-group { display: inline-flex; gap: .375rem; align-items: center; }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR (Unified Layout) -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="dashboard-admin.html"><i class="fas fa-book-reader"></i> Library Hub</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="dashboard-admin.html"><i class="fas fa-house me-1"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog-management.html"><i class="fas fa-book me-1"></i> Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="borrowing-records.html"><i class="fas fa-book-open-reader me-1"></i> Borrowing</a></li>
+                <li class="nav-item"><a class="nav-link active" href="fines-payments.html"><i class="fas fa-receipt me-1"></i> Fines</a></li>
+                <li class="nav-item"><a class="nav-link" href="reservations.html"><i class="fas fa-clock me-1"></i> Reservations</a></li>
+                <li class="nav-item"><a class="nav-link" href="reports.html"><i class="fas fa-file-lines me-1"></i> Reports</a></li>
+                <li class="nav-item"><a class="nav-link" href="user-management.html"><i class="fas fa-users-gear me-1"></i> Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="system-settings.html"><i class="fas fa-sliders-h me-1"></i> Settings</a></li>
+            </ul>
+
+            <!-- User Dropdown -->
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle fw-semibold" href="#" data-bs-toggle="dropdown">
+                    <i class="fa-solid fa-user-gear me-1"></i> Admin
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><span class="dropdown-item-text fw-bold">Account</span></li>
+                    <li><a class="dropdown-item" href="admin-profile.html">Profile</a></li>
+                    <li><hr></li>
+                    <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<!--  MAIN CONTENT -->
+<div class="container my-5">
+
+    <h1 class="mb-4"><i class="fas fa-receipt me-2"></i>Fines & Payments</h1>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card p-3 text-center hover-scale">
+                <h5>Outstanding Fines</h5>
+                <p class="fs-3 fw-bold text-danger">₱ 3,250.00</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 text-center hover-scale">
+                <h5>Collected This Month</h5>
+                <p class="fs-3 fw-bold">₱ 5,780.00</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 text-center hover-scale">
+                <h5>Open Disputes</h5>
+                <p class="fs-3 fw-bold">3</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="card mb-4">
+        <div class="card-header">Search Fine Records</div>
+        <div class="card-body">
+            <form class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Borrower ID / Name</label>
+                    <input id="searchBorrower" type="text" class="form-control" placeholder="2021-12345 / Juan Dela Cruz">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Status</label>
+                    <select id="searchStatus" class="form-select">
+                        <option>All</option>
+                        <option>Unpaid</option>
+                        <option>Partially Paid</option>
+                        <option>Paid</option>
+                        <option>Disputed</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label">Date Computed</label>
+                    <input id="searchDate" type="date" class="form-control">
+                </div>
+                <div class="col-md-2 d-flex align-items-end">
+                    <button type="button" class="btn btn-primary w-100" onclick="showToast('Search executed')"><i class="fas fa-search me-1"></i> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+        <div class="card-header">Fine Records</div>
+        <div class="card-body table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Fine ID</th>
+                        <th>Borrower</th>
+                        <th>Loan ID</th>
+                        <th>Amount Due</th>
+                        <th>Status</th>
+                        <th>Date Computed</th>
+                        <th>Last Payment</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>F-0005</td>
+                        <td>2021-00123 • Ana Santos</td>
+                        <td>L-0001</td>
+                        <td>₱ 80.00</td>
+                        <td><span class="badge bg-danger">Unpaid</span></td>
+                        <td>2025-12-11</td>
+                        <td>—</td>
+                        <td>
+                            <div class="action-group">
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#viewFineModal" onclick="fillFineView('F-0005','Ana Santos','L-0001','₱ 80.00','Unpaid','2025-12-11','—')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+
+                                <button class="btn btn-sm btn-primary" onclick="openPostPayment('F-0005','80.00')">
+                                    <i class="fas fa-credit-card"></i> Post Payment
+                                </button>
+
+                                <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#waiveFineModal" onclick="prepareWaive('F-0005')">
+                                    <i class="fas fa-hand-holding-dollar"></i> Waive
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>F-0006</td>
+                        <td>2022-00456 • Mark Cruz</td>
+                        <td>L-0003</td>
+                        <td>₱ 120.00</td>
+                        <td><span class="badge bg-warning">Partially Paid</span></td>
+                        <td>2025-12-08</td>
+                        <td>₱ 50.00</td>
+                        <td>
+                            <div class="action-group">
+                                <button class="btn btn-sm btn-outline-secondary" data-bs-toggle="modal" data-bs-target="#viewFineModal" onclick="fillFineView('F-0006','Mark Cruz','L-0003','₱ 120.00','Partially Paid','2025-12-08','₱50.00')">
+                                    <i class="fas fa-eye"></i> View
+                                </button>
+
+                                <button class="btn btn-sm btn-primary" onclick="openPostPayment('F-0006','70.00')">
+                                    <i class="fas fa-credit-card"></i> Post Payment
+                                </button>
+
+                                <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#waiveFineModal" onclick="prepareWaive('F-0006')">
+                                    <i class="fas fa-hand-holding-dollar"></i> Waive
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- VIEW / POST / WAIVE modals (same as before) -->
+
+<!-- VIEW FINE MODAL -->
+<div class="modal fade" id="viewFineModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="fas fa-receipt me-2"></i>Fine Details</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Fine ID:</strong> <span id="fvFineId"></span></p>
+        <p><strong>Borrower:</strong> <span id="fvBorrower"></span></p>
+        <p><strong>Loan ID:</strong> <span id="fvLoanId"></span></p>
+        <p><strong>Amount Due:</strong> <span id="fvAmount"></span></p>
+        <p><strong>Status:</strong> <span id="fvStatus"></span></p>
+        <p><strong>Date Computed:</strong> <span id="fvDate"></span></p>
+        <p><strong>Last Payment:</strong> <span id="fvLastPayment"></span></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- POST PAYMENT MODAL -->
+<div class="modal fade" id="postPaymentModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="fas fa-credit-card me-2"></i>Post Fine Payment</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="postPaymentForm">
+          <div class="mb-3">
+            <label class="form-label">Fine ID</label>
+            <input id="paymentFineId" type="text" class="form-control" readonly>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Amount to Post (₱)</label>
+            <input id="paymentAmount" type="number" class="form-control" min="0" step="0.01" placeholder="0.00">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Payment Notes</label>
+            <input id="paymentNotes" type="text" class="form-control" placeholder="Cash / Card / Reference no.">
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onclick="submitPayment()">Post Payment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WAIVE FINE MODAL -->
+<div class="modal fade" id="waiveFineModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="fas fa-ban me-2"></i>Waive Fine</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="waiveText">Are you sure you want to waive this fine?</p>
+        <input id="waiveFineId" type="hidden" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-danger" onclick="confirmWaive()" data-bs-dismiss="modal">Yes, Waive</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+  <div id="mainToast" class="toast align-items-center border-0"
+       role="alert" aria-live="polite" aria-atomic="true"
+       style="background-color: #a3b18a; color: white;">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold">Action completed</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function showToast(message) {
+    const toastEl = document.getElementById('mainToast');
+    toastEl.querySelector('.toast-body').textContent = message;
+    const toast = new bootstrap.Toast(toastEl);
+    toast.show();
+}
+
+/* Fine view modal filler */
+function fillFineView(fineId, borrower, loanId, amount, status, dateComputed, lastPayment) {
+    document.getElementById('fvFineId').textContent = fineId;
+    document.getElementById('fvBorrower').textContent = borrower;
+    document.getElementById('fvLoanId').textContent = loanId;
+    document.getElementById('fvAmount').textContent = amount;
+    document.getElementById('fvStatus').textContent = status;
+    document.getElementById('fvDate').textContent = dateComputed;
+    document.getElementById('fvLastPayment').textContent = lastPayment;
+}
+
+/* Open post payment modal and prefill fine id/amount */
+function openPostPayment(fineId, suggestedAmount) {
+    document.getElementById('paymentFineId').value = fineId;
+    document.getElementById('paymentAmount').value = suggestedAmount || '';
+    const modalEl = document.getElementById('postPaymentModal');
+    const modal = bootstrap.Modal.getInstance(modalEl) || new bootstrap.Modal(modalEl);
+    modal.show();
+}
+
+function submitPayment() {
+    const fineId = document.getElementById('paymentFineId').value;
+    const amount = document.getElementById('paymentAmount').value;
+    // TODO: call backend to post payment
+    showToast(`₱ ${amount} posted for ${fineId}`);
+    const modalEl = document.getElementById('postPaymentModal');
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    if (modal) modal.hide();
+}
+
+/* Waive fine flow */
+function prepareWaive(fineId) {
+    document.getElementById('waiveFineId').value = fineId;
+    document.getElementById('waiveText').textContent = `Are you sure you want to waive fine ${fineId}? This action cannot be undone.`;
+}
+
+function confirmWaive() {
+    const fineId = document.getElementById('waiveFineId').value;
+    if (fineId) {
+        // TODO: call backend to waive
+        showToast(`Fine ${fineId} waived`);
+        document.getElementById('waiveFineId').value = '';
+    }
+}
+</script>
+
+</body>
+</html>

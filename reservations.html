@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservations - Library Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Keep button sizing consistent with other pages */
+        .action-group { display: inline-flex; gap: .4rem; align-items: center; }
+        .action-group .btn { min-width: 110px; }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="dashboard-admin.html"><i class="fas fa-book-reader"></i> Library Hub</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item"><a class="nav-link" href="dashboard-admin.html"><i class="fas fa-house me-1"></i> Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="catalog-management.html"><i class="fas fa-book me-1"></i> Catalog</a></li>
+                <li class="nav-item"><a class="nav-link" href="borrowing-records.html"><i class="fas fa-book-open-reader me-1"></i> Borrowing</a></li>
+                <li class="nav-item"><a class="nav-link" href="fines-payments.html"><i class="fas fa-receipt me-1"></i> Fines</a></li>
+                <li class="nav-item"><a class="nav-link active" href="reservations.html"><i class="fas fa-clock me-1"></i> Reservations</a></li>
+                <li class="nav-item"><a class="nav-link" href="reports.html"><i class="fas fa-file-lines me-1"></i> Reports</a></li>
+                <li class="nav-item"><a class="nav-link" href="user-management.html"><i class="fas fa-users-gear me-1"></i> Users</a></li>
+                <li class="nav-item"><a class="nav-link" href="system-settings.html"><i class="fas fa-sliders-h me-1"></i> Settings</a></li>
+
+            </ul>
+
+            <!-- User Dropdown -->
+            <div class="dropdown">
+                <a class="nav-link dropdown-toggle fw-semibold" href="#" data-bs-toggle="dropdown">
+                    <i class="fa-solid fa-user-gear me-1"></i> Admin
+                </a>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><span class="dropdown-item-text fw-bold">Account</span></li>
+                    <li><a class="dropdown-item" href="admin-profile.html">Profile</a></li>
+                    <li><hr></li>
+                    <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container my-5">
+
+    <h1 class="mb-4"><i class="fas fa-clock me-2"></i>Reservations & Holds</h1>
+
+    <!-- Summary -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card p-3 text-center hover-scale">
+                <h5>Active Reservations</h5>
+                <p class="fs-3 fw-bold">25</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card p-3 text-center hover-scale">
+                <h5>Ready for Pickup</h5>
+                <p class="fs-3 fw-bold">7</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search -->
+    <div class="card mb-4">
+        <div class="card-header">Search Reservations</div>
+        <div class="card-body">
+            <form class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label">Borrower ID / Name</label>
+                    <input id="resBorrower" type="text" class="form-control" placeholder="2021-12345 / Ana Santos">
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label">Status</label>
+                    <select id="resStatus" class="form-select">
+                        <option>All</option>
+                        <option>Pending</option>
+                        <option>Ready</option>
+                        <option>Collected</option>
+                        <option>Cancelled</option>
+                        <option>Expired</option>
+                    </select>
+                </div>
+                <div class="col-md-4 d-flex align-items-end">
+                    <button type="button" class="btn btn-primary w-100" onclick="showToast('Search executed')"><i class="fas fa-search me-1"></i> Search</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Table -->
+    <div class="card">
+        <div class="card-header">Reservation Queue</div>
+        <div class="card-body table-responsive">
+            <table class="table align-middle">
+                <thead>
+                    <tr>
+                        <th>Hold ID</th>
+                        <th>Borrower</th>
+                        <th>Book Title</th>
+                        <th>Copy ID</th>
+                        <th>Hold Date</th>
+                        <th>Status</th>
+                        <th>Queue Position</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>H-0010</td>
+                        <td>2021-00123 • Ana Santos</td>
+                        <td>Database Systems Concepts</td>
+                        <td>—</td>
+                        <td>2025-12-09</td>
+                        <td><span class="badge bg-warning">Pending</span></td>
+                        <td>#1</td>
+                        <td>
+                            <div class="action-group">
+                                <button class="btn btn-sm btn-secondary" data-bs-toggle="modal" data-bs-target="#markReadyModal" onclick="prepareMarkReady('H-0010','Ana Santos','Database Systems Concepts')">
+                                    <i class="fas fa-box-open"></i> Mark Ready
+                                </button>
+
+                                <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#cancelModal" onclick="prepareCancel('H-0010','Ana Santos')">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>H-0011</td>
+                        <td>2022-00456 • Mark Cruz</td>
+                        <td>Introduction to IS</td>
+                        <td>COPY-402</td>
+                        <td>2025-12-10</td>
+                        <td><span class="badge bg-success">Ready</span></td>
+                        <td>—</td>
+                        <td>
+                            <div class="action-group">
+                                <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#markCollectedModal" onclick="prepareMarkCollected('H-0011','Mark Cruz')">
+                                    <i class="fas fa-check-circle"></i> Mark Collected
+                                </button>
+
+                                <button class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#cancelModal" onclick="prepareCancel('H-0011','Mark Cruz')">
+                                    <i class="fas fa-times"></i> Cancel
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- MARK READY MODAL -->
+<div class="modal fade" id="markReadyModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="fas fa-box-open me-2"></i>Mark Reservation Ready</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="readyText">Confirm marking this reservation as ready for pickup.</p>
+        <input id="readyHoldId" type="hidden" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-secondary" onclick="confirmMarkReady()" data-bs-dismiss="modal">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARK COLLECTED MODAL -->
+<div class="modal fade" id="markCollectedModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="fas fa-check-circle me-2"></i>Mark Collected</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="collectedText">Confirm marking this reservation as collected.</p>
+        <input id="collectedHoldId" type="hidden" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onclick="confirmMarkCollected()" data-bs-dismiss="modal">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CANCEL MODAL -->
+<div class="modal fade" id="cancelModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold text-danger"><i class="fas fa-times me-2"></i>Cancel Reservation</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p id="cancelText">Are you sure you want to cancel this reservation?</p>
+        <input id="cancelHoldId" type="hidden" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+        <button class="btn btn-danger" onclick="confirmCancel()" data-bs-dismiss="modal">Yes, Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST (shared) -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+  <div id="mainToast" class="toast align-items-center border-0"
+       role="alert" aria-live="polite" aria-atomic="true"
+       style="background-color: #a3b18a; color: white;">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold">Action completed</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function showToast(message) {
+    const toastEl = document.getElementById('mainToast');
+    toastEl.querySelector('.toast-body').textContent = message;
+    const toast = new bootstrap.Toast(toastEl);
+    toast.show();
+}
+
+/* Reservations actions helpers */
+function prepareMarkReady(holdId, borrower, title) {
+    document.getElementById('readyHoldId').value = holdId;
+    document.getElementById('readyText').textContent = `Mark reservation ${holdId} for ${borrower} (${title}) as ready for pickup?`;
+}
+
+function confirmMarkReady() {
+    const id = document.getElementById('readyHoldId').value;
+    if (id) {
+        // TODO: call backend to update status
+        showToast(`Reservation ${id} marked as ready`);
+        document.getElementById('readyHoldId').value = '';
+    }
+}
+
+function prepareMarkCollected(holdId, borrower) {
+    document.getElementById('collectedHoldId').value = holdId;
+    document.getElementById('collectedText').textContent = `Mark reservation ${holdId} for ${borrower} as collected?`;
+}
+
+function confirmMarkCollected() {
+    const id = document.getElementById('collectedHoldId').value;
+    if (id) {
+        // TODO: call backend to update status
+        showToast(`Reservation ${id} marked as collected`);
+        document.getElementById('collectedHoldId').value = '';
+    }
+}
+
+function prepareCancel(holdId, borrower) {
+    document.getElementById('cancelHoldId').value = holdId;
+    document.getElementById('cancelText').textContent = `Cancel reservation ${holdId} for ${borrower}? This cannot be undone.`;
+}
+
+function confirmCancel() {
+    const id = document.getElementById('cancelHoldId').value;
+    if (id) {
+        // TODO: call backend to cancel
+        showToast(`Reservation ${id} cancelled`);
+        document.getElementById('cancelHoldId').value = '';
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>User Management - Library Hub</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+      /* Make tab size and look match reports' nav-pills */
+      .user-tabs .nav-link {
+        border-radius: .25rem;
+        margin-right: .5rem;
+        padding: .6rem 1rem;
+        font-size: 0.98rem;
+        color: #444746;
+      }
+      .user-tabs .nav-link.active {
+        background-color: #c9ada7;
+        color: white;
+      }
+
+      /* Page-specific adjustments to keep UI consistent with other pages */
+      .action-group { display: inline-flex; gap: .5rem; align-items: center; }
+      .action-group .btn { min-width: 110px; }         /* consistent action button width */
+      .section-header { display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; }
+      .search-row .form-control, .search-row .form-select { min-height: 44px; } /* match button height in styles.css */
+      .card .table td, .card .table th { vertical-align: middle; }
+      .badge-amount { font-weight:600; }
+
+      /* Responsive tweak */
+      @media (max-width: 576px) {
+        .action-group .btn { min-width: 90px; font-size: .85rem; }
+      }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="dashboard-admin.html"><i class="fas fa-book-reader"></i> Library Hub</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item"><a class="nav-link" href="dashboard-admin.html"><i class="fas fa-house me-1"></i> Dashboard</a></li>
+        <li class="nav-item"><a class="nav-link" href="catalog-management.html"><i class="fas fa-book me-1"></i> Catalog</a></li>
+        <li class="nav-item"><a class="nav-link" href="borrowing-records.html"><i class="fas fa-book-open-reader me-1"></i> Borrowing</a></li>
+        <li class="nav-item"><a class="nav-link" href="fines-payments.html"><i class="fas fa-receipt me-1"></i> Fines</a></li>
+        <li class="nav-item"><a class="nav-link" href="reservations.html"><i class="fas fa-clock me-1"></i> Reservations</a></li>
+        <li class="nav-item"><a class="nav-link" href="reports.html"><i class="fas fa-file-lines me-1"></i> Reports</a></li>
+        <li class="nav-item"><a class="nav-link active" href="user-management.html"><i class="fas fa-users-gear me-1"></i> Users</a></li>
+        <li class="nav-item"><a class="nav-link" href="system-settings.html"><i class="fas fa-sliders-h me-1"></i> Settings</a></li>
+      </ul>
+
+      <!-- User Dropdown -->
+      <div class="dropdown">
+        <a class="nav-link dropdown-toggle fw-semibold" href="#" data-bs-toggle="dropdown">
+          <i class="fa-solid fa-user-gear me-1"></i> Admin
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><span class="dropdown-item-text fw-bold">Account</span></li>
+          <li><a class="dropdown-item" href="admin-profile.html">Profile</a></li>
+          <li><hr></li>
+          <li><a class="dropdown-item text-danger" href="login.html">Logout</a></li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container my-5">
+
+  <h1 class="mb-4"><i class="fas fa-users-gear me-2"></i>User Management</h1>
+
+  <div class="user-tabs mb-3">
+    <ul class="nav nav-pills" id="userTabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="borrowers-tab" data-bs-toggle="tab" data-bs-target="#borrowers" type="button" role="tab" aria-controls="borrowers" aria-selected="true">
+          Borrowers
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="staff-tab" data-bs-toggle="tab" data-bs-target="#staff" type="button" role="tab" aria-controls="staff" aria-selected="false">
+          Librarians & Admin
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <div class="tab-content">
+
+    <!-- Borrowers tab pane -->
+    <div class="tab-pane fade show active" id="borrowers" role="tabpanel" aria-labelledby="borrowers-tab">
+      <div class="section-header mb-3">
+        <h4 class="m-0">Borrower Accounts</h4>
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn btn-primary btn-sm" onclick="showToast('Register borrower')"><i class="fas fa-user-plus me-1"></i> Register Borrower</button>
+          <button class="btn btn-outline-secondary btn-sm" onclick="showToast('Export borrowers')"><i class="fas fa-file-export me-1"></i> Export</button>
+        </div>
+      </div>
+
+      <!-- Search / Filter -->
+      <div class="card mb-3">
+        <div class="card-body">
+          <form class="row g-3 search-row align-items-end">
+            <div class="col-md-4">
+              <label class="form-label">Search Borrower</label>
+              <input id="searchBorrower" type="text" class="form-control" placeholder="ID / Name / Email" oninput="debouncedTyping()" />
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Status</label>
+              <select id="borrowerStatus" class="form-select">
+                <option value="">All</option>
+                <option>Active</option>
+                <option>Suspended</option>
+                <option>Deactivated</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Has Outstanding Fines</label>
+              <select id="borrowerFines" class="form-select">
+                <option value="">Any</option>
+                <option>Yes</option>
+                <option>No</option>
+              </select>
+            </div>
+            <div class="col-md-2 d-flex align-items-end">
+              <button type="button" class="btn btn-primary w-100" onclick="showToast('Search executed')"><i class="fas fa-search me-1"></i> Search</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Borrower ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Outstanding Fines</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>2021-00123</td>
+                <td>Shiloh Ching Escarra</td>
+                <td>shiloh@my.libb.edu.ph</td>
+                <td><span class="badge bg-success">Active</span></td>
+                <td class="badge-amount">₱ 80.00</td>
+                <td>
+                  <div class="action-group">
+                    <button class="btn btn-sm btn-outline-secondary" onclick="openViewBorrower('2021-00123','Shiloh Ching Escarra','shiloh@my.libb.edu.ph','Active','₱ 80.00')"><i class="fas fa-eye"></i> View</button>
+                    <button class="btn btn-sm btn-primary" onclick="openEditUser('2021-00123','Shiloh Ching Escarra','Borrower')"><i class="fas fa-pen"></i> Edit</button>
+                    <button class="btn btn-sm btn-warning" onclick="showToast('Suspend borrower: 2021-00123')"><i class="fas fa-user-slash"></i> Suspend</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>2022-00456</td>
+                <td>Brent Matthew Jarsdel</td>
+                <td>brent.matthew@gmail.com</td>
+                <td><span class="badge bg-success">Active</span></td>
+                <td class="badge-amount">₱ 0.00</td>
+                <td>
+                  <div class="action-group">
+                    <button class="btn btn-sm btn-outline-secondary" onclick="openViewBorrower('2022-00456','Brent Matthew Jarsdel','brent.matthew@gmail.com','Active','₱ 0.00')"><i class="fas fa-eye"></i> View</button>
+                    <button class="btn btn-sm btn-primary" onclick="openEditUser('2022-00456','Brent Matthew Jarsdel','Borrower')"><i class="fas fa-pen"></i> Edit</button>
+                    <button class="btn btn-sm btn-danger" onclick="showToast('Deactivate borrower: 2022-00456')"><i class="fas fa-user-times"></i> Deactivate</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- Staff tab pane -->
+    <div class="tab-pane fade" id="staff" role="tabpanel" aria-labelledby="staff-tab">
+      <div class="section-header mb-3">
+        <h4 class="m-0">Librarians & System Admins</h4>
+        <div class="d-flex gap-2 flex-wrap">
+          <button class="btn btn-primary btn-sm" onclick="showToast('Add staff')"><i class="fas fa-user-tie me-1"></i> Add Staff</button>
+          <button class="btn btn-outline-secondary btn-sm" onclick="showToast('Export Staff')"><i class="fas fa-file-export me-1"></i> Export</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body table-responsive">
+          <table class="table align-middle">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Last Login</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>lib.kael</td>
+                <td>Mikael Jasver Chua</td>
+                <td>Librarian</td>
+                <td><span class="badge bg-success">Active</span></td>
+                <td>2025-12-11 08:45</td>
+                <td>
+                  <div class="action-group">
+                    <button class="btn btn-sm btn-outline-secondary" onclick="openViewStaff('lib.kael','Mikael Jasver Chua','Librarian','Active','2025-12-11 08:45')"><i class="fas fa-eye"></i> View</button>
+                    <button class="btn btn-sm btn-primary" onclick="openEditUser('lib.kael','Mikael Jasver Chua','Librarian')"><i class="fas fa-pen"></i> Edit</button>
+                    <button class="btn btn-sm btn-danger" onclick="showToast('Disable staff: lib.kael')"><i class="fas fa-ban"></i> Disable</button>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>admin.tyler</td>
+                <td>Tyler Coast Aldridge Cervando</td>
+                <td>System Administrator</td>
+                <td><span class="badge bg-success">Active</span></td>
+                <td>2025-12-11 09:10</td>
+                <td>
+                  <div class="action-group">
+                    <button class="btn btn-sm btn-outline-secondary" onclick="openViewStaff('admin.tyler','Tyler Coast Aldridge Cervando','System Administrator','Active','2025-12-11 09:10')"><i class="fas fa-eye"></i> View</button>
+                    <button class="btn btn-sm btn-primary" onclick="openEditUser('admin.tyler','Tyler Coast Aldridge Cervando','System Administrator')"><i class="fas fa-pen"></i> Edit</button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- VIEW ACCOUNT MODAL -->
+<div class="modal fade" id="viewAccountModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="fas fa-eye me-2"></i>Account Summary</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <p><strong>Username / Borrower ID:</strong> <span id="vaUsername"></span></p>
+        <p><strong>Full Name:</strong> <span id="vaFullName"></span></p>
+        <p id="vaEmailRow"><strong>Email:</strong> <span id="vaEmail"></span></p>
+        <p><strong>Role:</strong> <span id="vaRole"></span></p>
+        <p><strong>Status:</strong> <span id="vaStatus"></span></p>
+        <p id="vaFinesRow"><strong>Outstanding Fines:</strong> <span id="vaFines"></span></p>
+        <p id="vaLastLoginRow"><strong>Last Login:</strong> <span id="vaLastLogin"></span></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        <button class="btn btn-primary" onclick="openEditFromView()">Edit</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDIT ACCOUNT MODAL -->
+<div class="modal fade" id="editAccountModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-3">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="fas fa-pen me-2"></i>Edit Account</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editAccountForm">
+          <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input id="editUsername" type="text" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input id="editFullName" type="text" class="form-control" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Role</label>
+            <select id="editRole" class="form-select">
+              <option>Borrower</option>
+              <option>Librarian</option>
+              <option>System Administrator</option>
+            </select>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onclick="saveEdit()">Save</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST (shared) -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 9999;">
+  <div id="mainToast" class="toast align-items-center border-0"
+       role="alert" aria-live="polite" aria-atomic="true"
+       style="background-color: #a3b18a; color: white;">
+    <div class="d-flex">
+      <div class="toast-body fw-semibold">Action completed</div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  function showToast(message) {
+      const toastEl = document.getElementById('mainToast');
+      toastEl.querySelector('.toast-body').textContent = message;
+      const toast = new bootstrap.Toast(toastEl);
+      toast.show();
+  }
+
+  let _typingTimer;
+  function debouncedTyping() {
+    clearTimeout(_typingTimer);
+    _typingTimer = setTimeout(() => {}, 350);
+  }
+
+  function openViewBorrower(username, fullName, email, status, fines) {
+    document.getElementById('vaUsername').textContent = username;
+    document.getElementById('vaFullName').textContent = fullName;
+    document.getElementById('vaEmail').textContent = email || '—';
+    document.getElementById('vaRole').textContent = 'Borrower';
+    document.getElementById('vaStatus').textContent = status || '—';
+    document.getElementById('vaFines').textContent = fines || '₱ 0.00';
+    document.getElementById('vaLastLogin').textContent = '—';
+    // show/hide rows appropriate for borrowers
+    document.getElementById('vaEmailRow').style.display = '';
+    document.getElementById('vaFinesRow').style.display = '';
+    document.getElementById('vaLastLoginRow').style.display = 'none';
+    const modal = new bootstrap.Modal(document.getElementById('viewAccountModal'));
+    modal.show();
+  }
+
+  /* View staff (summary) */
+  function openViewStaff(username, fullName, role, status, lastLogin) {
+    document.getElementById('vaUsername').textContent = username;
+    document.getElementById('vaFullName').textContent = fullName;
+    document.getElementById('vaEmail').textContent = '—';
+    document.getElementById('vaRole').textContent = role || '—';
+    document.getElementById('vaStatus').textContent = status || '—';
+    document.getElementById('vaLastLogin').textContent = lastLogin || '—';
+    // show/hide rows appropriate for staff
+    document.getElementById('vaEmailRow').style.display = 'none';
+    document.getElementById('vaFinesRow').style.display = 'none';
+    document.getElementById('vaLastLoginRow').style.display = '';
+    const modal = new bootstrap.Modal(document.getElementById('viewAccountModal'));
+    modal.show();
+  }
+
+  /* Open edit modal (for both borrowers & staff) */
+  function openEditUser(username, fullName, role) {
+    document.getElementById('editUsername').value = username || '';
+    document.getElementById('editFullName').value = fullName || '';
+    // set role select — if role not present in options, add it temporarily
+    const roleSelect = document.getElementById('editRole');
+    let found = false;
+    for (let i=0;i<roleSelect.options.length;i++){
+      if (roleSelect.options[i].text === role) { roleSelect.selectedIndex = i; found = true; break; }
+    }
+    if (!found) {
+      const opt = document.createElement('option'); opt.text = role || 'Borrower'; opt.selected = true;
+      roleSelect.add(opt);
+    }
+    const modal = new bootstrap.Modal(document.getElementById('editAccountModal'));
+    modal.show();
+  }
+
+  /* If user clicks Edit from view modal, prefill edit modal and open it */
+  function openEditFromView() {
+    const username = document.getElementById('vaUsername').textContent;
+    const fullname = document.getElementById('vaFullName').textContent;
+    const role = document.getElementById('vaRole').textContent;
+    // hide view modal first
+    const viewModalEl = document.getElementById('viewAccountModal');
+    const viewModal = bootstrap.Modal.getInstance(viewModalEl) || new bootstrap.Modal(viewModalEl);
+    viewModal.hide();
+    openEditUser(username, fullname, role);
+  }
+
+  function saveEdit() {
+    const username = document.getElementById('editUsername').value;
+    const fullname = document.getElementById('editFullName').value;
+    const role = document.getElementById('editRole').value;
+    showToast(`Saved changes for ${username}`);
+    const modalEl = document.getElementById('editAccountModal');
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    if (modal) modal.hide();
+  }
+</script>
+</body>
+</html>

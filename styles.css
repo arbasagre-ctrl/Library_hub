@@ -1,0 +1,892 @@
+:root {
+
+    /* Primary Library Palette (Muted Blues & Greens) */
+
+    --color-primary: #6c7a89; /* Muted Slate Blue */
+
+    --color-secondary: #a3b18a; /* Soft Sage Green */
+
+
+
+    /* Accent & Warm Tones (Warm Browns & Pastels) */
+
+    --color-accent-1: #584a3c; /* Dark Warm Brown (Text/Headers) */
+
+    --color-accent-2: #f2e1d8; /* Creamy Pastel Pink/Peach (Background/Cards) */
+
+    --color-accent-3: #c9ada7; /* Soft Rose/Taupe (Borders/Subtle Accents) */
+
+
+
+    /* Backgrounds & Text */
+
+    --color-background-light: #f7f7f7; /* Near-White background */
+
+    --color-background-dark: #3a3b3c; /* Dark text/headers */
+
+    --color-text-light: #ffffff; /* Light text */
+
+
+
+    /* Bootstrap Overrides for Consistency */
+
+    --bs-primary: var(--color-primary);
+
+    --bs-secondary: var(--color-secondary);
+
+    --bs-body-bg: var(--color-background-light);
+
+    --bs-body-color: var(--color-background-dark);
+
+}
+
+
+
+/* --- Global Body & Typography --- */
+
+body {
+
+    font-family: 'Poppins', sans-serif; /* Placeholder for a modern font */
+
+    background-color: var(--color-background-light);
+
+    color: var(--color-background-dark);
+
+    line-height: 1.6;
+
+}
+
+
+
+h1, h2, h3, h4, h5, h6 {
+
+    color: var(--color-accent-1);
+
+    font-weight: 700;
+
+}
+
+
+
+
+
+/* --- Custom Bootstrap Component Styles --- */
+
+
+
+/* Navigation Bar */
+
+.navbar {
+
+    background-color: var(--color-accent-2) !important; /* Creamy pastel nav background */
+
+    border-bottom: 2px solid var(--color-accent-3);
+
+    padding: 1rem 1.5rem;
+
+}
+
+
+
+.navbar-brand {
+
+    color: var(--color-accent-1) !important;
+
+    font-size: 1.5rem;
+
+    font-weight: 800;
+
+}
+
+
+
+.nav-link {
+
+    color: var(--color-background-dark) !important;
+
+    font-weight: 600;
+
+    margin: 0 0.5rem;
+
+    padding: 0.5rem 1rem !important;
+
+    border-radius: 8px;
+
+    transition: all 0.3s ease;
+
+}
+
+
+
+.nav-link:hover {
+
+    background-color: var(--color-accent-3);
+
+    color: var(--color-text-light) !important;
+
+}
+
+
+
+.nav-item.dropdown:hover .dropdown-menu {
+
+    display: block;
+
+    margin-top: 0;
+
+    background-color: var(--color-accent-2);
+
+    border-radius: 10px;
+
+    border: 1px solid var(--color-accent-3);
+
+}
+
+.navbar-nav .nav-link {
+
+    font-size: 0.95rem;
+
+    padding: 0.5rem 0.75rem;
+
+}
+
+
+
+
+
+.dropdown-menu {
+
+    min-width: 250px;
+
+    padding: 0.5rem 1rem;
+
+}
+
+
+
+.dropdown-item-text {
+
+    font-size: 0.9rem;
+
+    color: var(--color-background-dark);
+
+    padding: 0.25rem 0;
+
+}
+
+.dropdown-item-text:hover {
+
+    color: var(--color-primary);
+
+    cursor: default;
+
+}
+
+
+
+/* Buttons */
+
+.btn-primary {
+
+    background-color: var(--color-primary) !important;
+
+    border-color: var(--color-primary) !important;
+
+    font-weight: 600;
+
+    border-radius: 10px;
+
+    padding: 0.75rem 1.5rem;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+}
+
+
+
+.btn-primary:hover {
+
+    background-color: #5d6874 !important; /* Darker primary on hover */
+
+    border-color: #5d6874 !important;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+
+}
+
+
+
+.btn-secondary {
+
+    background-color: var(--color-secondary) !important;
+
+    border-color: var(--color-secondary) !important;
+
+    color: var(--color-background-dark) !important;
+
+    font-weight: 600;
+
+    border-radius: 10px;
+
+}
+
+
+
+.btn-secondary:hover {
+
+    background-color: #92a07c !important; /* Darker secondary on hover */
+
+    border-color: #92a07c !important;
+
+}
+
+
+
+.btn-uniform {
+
+    padding: 10px 20px !important;
+
+    font-size: 1rem !important;
+
+    width: 200px; /* adjust to your preferred size */
+
+}
+
+
+
+
+
+/* Style See More button */
+
+.btn-link {
+
+    color: var(--color-primary);
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+}
+
+
+
+.btn-link:hover {
+
+    text-decoration: underline;
+
+    color: #5d6874; /* slightly darker primary on hover */
+
+}
+
+
+
+/* Style the expanded paragraph */
+
+#moreSynopsis p {
+
+    margin-top: 0.5rem;
+
+    color: var(--color-background-dark);
+
+    line-height: 1.7;
+
+}
+
+
+
+/* --- Catalog book card refinements (tight & clean) --- */
+
+
+
+.catalog-card {
+
+  padding: 0.9rem !important;   /* reduce inner spacing */
+
+}
+
+
+
+.catalog-card h5 {
+
+  font-size: 1rem;
+
+  margin-top: 0.25rem;
+
+  margin-bottom: 0.2rem;
+
+}
+
+
+
+.catalog-card p {
+
+  font-size: 0.9rem;
+
+  margin-bottom: 0.6rem;
+
+}
+
+
+
+/* Resize book images */
+
+.book-cover {
+
+  max-width: 300px;     /* controls image size */
+
+  height: auto;
+
+  margin: 0 auto 0.4rem;
+
+  display: block;
+
+}
+
+
+
+
+
+/* Cards and Containers (Clean, Minimalist Look) */
+
+.card {
+
+    border: none;
+
+    border-radius: 15px;
+
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+
+    background-color: var(--color-text-light);
+
+}
+
+
+
+.card-header {
+
+    background-color: var(--color-accent-2);
+
+    border-bottom: 1px solid var(--color-accent-3);
+
+    border-top-left-radius: 15px;
+
+    border-top-right-radius: 15px;
+
+    font-weight: 700;
+
+    color: var(--color-accent-1);
+
+}
+
+
+
+/* Form Inputs */
+
+.form-control {
+
+    border-radius: 8px;
+
+    border: 1px solid var(--color-accent-3);
+
+    padding: 0.75rem 1rem;
+
+}
+
+
+
+.form-control:focus {
+
+    border-color: var(--color-primary);
+
+    box-shadow: 0 0 0 0.25rem rgba(108, 122, 137, 0.25); /* Primary color light glow */
+
+}
+
+
+
+/* Gen Z Aesthetic Enhancements */
+
+.hero-section {
+
+    background-color: var(--color-accent-2);
+
+    padding: 5rem 0;
+
+    border-bottom: 5px solid var(--color-secondary);
+
+}
+
+
+
+.icon-large {
+
+    font-size: 2.5rem;
+
+    color: var(--color-primary);
+
+    margin-bottom: 1rem;
+
+}
+
+
+
+.sub-header {
+
+    color: var(--color-secondary);
+
+    font-weight: 600;
+
+    text-transform: uppercase;
+
+    letter-spacing: 2px;
+
+}
+
+
+
+.receipt-box {
+
+    max-width: 600px;
+
+    margin: 0 auto;
+
+    padding: 30px;
+
+    background-color: #ffffff; /* White background like main content */
+
+    border: 1px solid #dee2e6;
+
+}
+
+
+
+  .hover-scale {
+
+    transition: transform 0.3s, box-shadow 0.3s;
+
+    border-radius: 15px;
+
+    background-color: #ffffff;
+
+  }
+
+  .hover-scale:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+
+  }
+
+
+
+/* Unified button + input sizing for consistent UI
+   - Ensures buttons keep the same visual size even when colors differ
+   - Standardizes form controls (search / selects / inputs)
+   - Keeps table action buttons consistent
+   - Adds responsive tweaks for small screens
+*/
+
+:root{
+  --ui-btn-height: 44px;
+  --ui-btn-sm-height: 38px;
+  --ui-btn-radius: .5rem;
+  --ui-font-size: 0.95rem;
+  --ui-gap: .5rem;
+}
+
+/* Base normalization for all buttons used in the UI */
+.btn,
+.tab-btn,
+.btn-sm,
+.modal .btn,
+.card .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ui-gap);
+  min-height: var(--ui-btn-height);
+  height: var(--ui-btn-height);
+  padding: .5rem .75rem;
+  font-size: var(--ui-font-size);
+  border-radius: var(--ui-btn-radius);
+  white-space: nowrap;
+}
+
+/* Slightly smaller visual size for .btn-sm while keeping proportions */
+.btn-sm {
+  min-height: var(--ui-btn-sm-height);
+  height: var(--ui-btn-sm-height);
+  padding: .35rem .6rem;
+  font-size: .88rem;
+}
+
+/* Tab buttons should still fill the available width but keep the same height */
+.tab-btn {
+  flex: 1 1 auto; /* keep flex-fill behavior from HTML */
+  padding-left: 1rem;
+  padding-right: 1rem;
+  box-sizing: border-box;
+}
+
+/* Ensure icons inside buttons have consistent spacing */
+.btn i,
+.tab-btn i {
+  margin-right: .5rem;
+  line-height: 1;
+}
+
+/* Table action buttons: consistent width so columns look tidy */
+.table .btn {
+  min-width: 120px;
+  max-width: 100%;
+  padding-left: .75rem;
+  padding-right: .75rem;
+  white-space: nowrap;
+}
+
+/* If you want smaller table action buttons on very narrow screens */
+.table .btn.small-action {
+  min-width: 100px;
+  padding: .35rem .5rem;
+}
+
+/* Form controls (search, selects, date inputs) should visually match button height */
+.form-control,
+.form-select {
+  min-height: var(--ui-btn-height);
+  height: var(--ui-btn-height);
+  padding: .5rem .75rem;
+  box-sizing: border-box;
+  font-size: var(--ui-font-size);
+}
+
+/* Modal footer buttons align with other buttons */
+.modal-footer .btn {
+  min-width: 110px;
+}
+
+/* Toast close button sizing */
+.toast .btn-close {
+  width: 36px;
+  height: 36px;
+}
+
+/* Small-screen responsiveness */
+@media (max-width: 576px) {
+  :root { --ui-btn-height: 48px; --ui-btn-sm-height: 42px; }
+  .table .btn { min-width: 90px; font-size: .85rem; padding: .35rem .5rem; }
+  .tab-btn { padding-left: .5rem; padding-right: .5rem; }
+}
+
+/* Optional: hover scale for cards kept from original markup */
+.hover-scale {
+  transition: transform .14s ease, box-shadow .14s ease;
+}
+.hover-scale:hover { transform: translateY(-3px); }
+
+/* Accessibility: ensure focus outlines remain visible */
+.btn:focus, .form-control:focus, .form-select:focus {
+  box-shadow: 0 0 0 .15rem rgba(0,123,255,.25);
+  outline: none;
+}
+
+
+
+/* Ensure carousel images crop nicely and keep consistent height */
+
+.carousel-image {
+
+  width: 100%;
+
+  height: 360px;           /* desktop default height */
+
+  object-fit: cover;       /* crop to fill while preserving aspect ratio */
+
+  border-radius: 12px;     /* match card rounded style */
+
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+
+}
+
+
+
+/* Slightly reduce hero padding so carousel sits well on page */
+
+.hero-section {
+
+  padding-top: 3.5rem;
+
+  padding-bottom: 2.5rem;
+
+}
+
+
+
+/* Caption styling to ensure contrast with images */
+
+.carousel-caption {
+
+  background: rgba(88, 74, 60, 0.6); /* semi-transparent warm brown */
+
+  padding: 0.75rem 1rem;
+
+  border-radius: 10px;
+
+  left: 1.25rem;
+
+  right: auto;
+
+  text-align: left;
+
+}
+
+
+
+/* Caption text sizes */
+
+.carousel-caption h5 {
+
+  color: var(--color-text-light);
+
+  margin-bottom: 0.25rem;
+
+  font-weight: 700;
+
+}
+
+.carousel-caption p {
+
+  color: rgba(255,255,255,0.92);
+
+  margin: 0;
+
+  font-size: 0.95rem;
+
+}
+
+
+
+/* Controls color (subtle) */
+
+.carousel-control-prev-icon,
+
+.carousel-control-next-icon {
+
+  filter: invert(1) hue-rotate(180deg) brightness(0.95); /* make controls visible on images */
+
+  width: 2.25rem;
+
+  height: 2.25rem;
+
+}
+
+
+
+/* Responsive adjustments */
+
+@media (max-width: 992px) {
+
+  .carousel-image {
+
+    height: 280px;
+
+  }
+
+  .carousel-caption {
+
+    left: 0.75rem;
+
+    right: 0.75rem;
+
+    font-size: 0.95rem;
+
+  }
+
+}
+
+
+
+@media (max-width: 576px) {
+
+  .carousel-image {
+
+    height: 200px;
+
+  }
+
+  .carousel-caption {
+
+    display: none; /* hide captions on very small screens for clarity */
+
+  }
+
+}
+
+
+
+/* --- Footer Styles --- */
+
+.footer {
+
+    background-color: var(--color-accent-2);
+
+    color: var(--color-accent-1);
+
+    font-family: 'Poppins', sans-serif;
+
+}
+
+
+
+.footer h5 {
+
+    font-weight: 700;
+
+    margin-bottom: 1rem;
+
+}
+
+
+
+.footer h6 {
+
+    font-weight: 600;
+
+    margin-top: 1rem;
+
+}
+
+
+
+.footer p,
+
+.footer li {
+
+    margin-bottom: 0.5rem;
+
+}
+
+
+
+.footer a {
+
+    color: var(--color-accent-1);
+
+    text-decoration: none;
+
+    transition: color 0.3s ease;
+
+}
+
+
+
+.footer a:hover {
+
+    color: var(--color-primary);
+
+    text-decoration: underline;
+
+}
+
+
+
+.footer hr {
+
+    border-color: var(--color-accent-3);
+
+    margin-top: 2rem;
+
+    margin-bottom: 1rem;
+
+}
+
+
+
+/* Make footer columns equal height on larger screens */
+
+.footer .row > div {
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+}
+
+
+
+/* Ensure spacing and responsiveness */
+
+@media (max-width: 992px) {
+
+    .footer .row > div {
+
+        margin-bottom: 1.5rem;
+
+    }
+
+}
+
+
+
+html {
+
+    scroll-behavior: smooth;
+
+  }
+
+
+
+  /* Scroll Buttons */
+
+  .scroll-btn {
+
+    position: fixed;
+
+    right: 20px;
+
+    z-index: 999;
+
+    background: #0d6efd;
+
+    color: #fff;
+
+    padding: 12px 15px;
+
+    border-radius: 50%;
+
+    border: none;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 8px rgba(0,0,0,.2);
+
+  }
+
+
+
+  #scrollUp {
+
+    bottom: 90px;
+
+  }
+
+
+
+  #scrollDown {
+
+    bottom: 30px;
+
+  }
+
+
+
+  .scroll-btn:hover {
+
+    background: #0b5ed7;
+
+  }
